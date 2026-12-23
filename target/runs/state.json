@@ -1,0 +1,36 @@
+{
+  "start": {
+    "timestamp": "2026-12-23T16:40:03.860Z",
+    "status": "running"
+  },
+  "campaigner": {
+    "timestamp": "2026-12-23T16:40:03.864Z",
+    "issuesCount": 2,
+    "issues": [
+      {
+        "key": "SONAR-001",
+        "message": "Null pointer dereference in Http.ts",
+        "severity": "HIGH"
+      },
+      {
+        "key": "SONAR-002",
+        "message": "Unused variable in createTestServer.ts",
+        "severity": "LOW"
+      }
+    ]
+  },
+  "fixer": {
+    "timestamp": "2026-12-23T16:40:03.865Z",
+    "issue": "SONAR-001",
+    "branchName": "fix-sonar-001",
+    "status": "simulated-fix"
+  },
+  "reporter": {
+    "timestamp": "2026-12-23T16:40:03.868Z",
+    "reportPath": "C:\\Users\\User\\night-shift-fix-and-defend\\target\\reports\\morning.md"
+  },
+  "complete": {
+    "timestamp": "2026-12-23T16:40:03.870Z",
+    "status": "success"
+  }
+}
