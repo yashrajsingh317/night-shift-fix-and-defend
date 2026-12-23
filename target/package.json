@@ -33,12 +33,13 @@
     "build:example:web": "cd examples/web && npm run build",
     "start:examples": "npm run start:example:node",
     "start:example:node": "cd examples/node && npm run start",
-    "test": "jest --verbose",
+    "pretest": "node src/createTestServer/generateCerts.js",
+    "test": "node node_modules/jest/bin/jest.js --verbose",
     "test:coverage": "npm run test:coverage:undici",
     "test:undici": "jest --verbose",
-    "test:coverage:undici": "NODE_EXTRA_CA_CERTS=./src/createTestServer/createTestServer.cert FETCH=undici jest --coverage",
-    "test:whatwg-fetch": "NODE_EXTRA_CA_CERTS=./src/createTestServer/createTestServer.cert FETCH=whatwg-fetch jest --env=jsdom --verbose",
-    "test:coverage:whatwg-fetch": "NODE_EXTRA_CA_CERTS=./src/createTestServer/createTestServer.cert FETCH=whatwg-fetch jest --env=jsdom --coverage",
+    "test:coverage:undici": "NODE_EXTRA_CA_CERTS=./src/createTestServer/.certs/createTestServer.cert FETCH=undici jest --coverage",
+    "test:whatwg-fetch": "NODE_EXTRA_CA_CERTS=./src/createTestServer/.certs/createTestServer.cert FETCH=whatwg-fetch jest --env=jsdom --verbose",
+    "test:coverage:whatwg-fetch": "NODE_EXTRA_CA_CERTS=./src/createTestServer/.certs/createTestServer.cert FETCH=whatwg-fetch jest --env=jsdom --coverage",
     "test:e2e": "playwright test",
     "test:e2e:debug": "playwright test --debug",
     "test:coverage:examples": "npm run test:coverage:example:web && npm run test:coverage:example:node",
@@ -95,5 +96,8 @@
   "jest": {
     "preset": "ts-jest",
     "testEnvironment": "node"
+  },
+  "dependencies": {
+    "selfsigned": "^5.5.0"
   }
 }

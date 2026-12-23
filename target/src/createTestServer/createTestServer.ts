@@ -9,36 +9,8 @@ import path from 'node:path';
 // macOS Monterey displays IPv6 IP first instead of IPv4
 setDefaultResultOrder('ipv4first');
 
-// ```Shell
-// openssl req -nodes -x509 -days 36500 -newkey rsa:2048 -sha256 -keyout createServer.key -out createServer.cert -subj '/CN=localhost' -addext "subjectAltName=IP:127.0.0.1,IP:::1"
-// ```
-//
-// Based on:
-//
-// - Examples from https://www.openssl.org/docs/man1.1.1/man1/openssl-req.html
-// - https://stackoverflow.com/q/10175812
-// - https://docs.gandi.net/en/ssl/common_operations/csr.html#running-the-command
-//
-// - `-nodes`
-//   If this option is specified then if a private key is created it will not be encrypted.
-//   https://stackoverflow.com/a/41366949
-//
-// - `-x509`
-//   This option outputs a self signed certificate instead of a certificate request. This is typically used to generate a test certificate or a self signed root CA.
-//
-// - `-days`
-//   When the -x509 option is being used this specifies the number of days to certify the certificate for, otherwise it is ignored. The default is 30 days.
-//
-// - `-rsa:2048`
-//   https://security.stackexchange.com/a/65180
-//
-// - `-sha256`
-//   https://stackoverflow.com/a/26462803
-//
-// - File names: `.key` is for the private key, `.cert` is for the certificate. Both file extensions are given appropriate icons by VSCode, unlike `.pem` and `.csr`
-//
-const privateKey = readFileSync(path.join(__dirname, 'createTestServer.key'));
-const certificate = readFileSync(path.join(__dirname, 'createTestServer.cert'));
+const privateKey = readFileSync(path.join(__dirname, '.certs', 'createTestServer.key'));
+const certificate = readFileSync(path.join(__dirname, '.certs', 'createTestServer.cert'));
 
 interface Options {
   https?: boolean;
